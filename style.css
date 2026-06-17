@@ -6,7 +6,6 @@
     box-sizing: border-box;
     font-family: "Montserrat", sans-serif;
     text-decoration: none;
-
 }
 
 body {
@@ -14,47 +13,44 @@ body {
     color: white;
 }
 
-
 .container {
     display: flex;
     height: 100vh;
+    padding-bottom: 60px;
 }
 
-
-.seadbar {
+/* ===== SIDEBAR ===== */
+.sidebar {
     width: 300px;
+    flex-shrink: 0;
     background-color: #121212;
     padding: 20px 20px 80px 20px;
     display: flex;
     flex-direction: column;
     gap: 20px;
-
+    overflow-y: auto;
 }
-
 
 .logo svg {
     width: 34px;
     height: 34px;
     fill: #1DB954;
-   
 }
 
-.nav-livraria svg {
+.nav-biblioteca svg {
     fill: #B7B3B6;
     width: 20px;
     height: 20px;
-
 }
 
-.nav-livraria {
+.nav-biblioteca {
     display: flex;
     align-items: center;
     gap: 10px;
     cursor: pointer;
-
 }
 
-.nav-livraria p {
+.nav-biblioteca p {
     font-size: 20px;
     color: #B7B3B6;
 }
@@ -75,25 +71,30 @@ body {
     margin-top: 16px;
     cursor: pointer;
     border-radius: 20px;
+    font-weight: 600;
 }
 
 .nav-playlist p,
 .nav-podcast p {
     margin-top: 5px;
+    font-size: 14px;
+}
+
+.nav-playlist h5,
+.nav-podcast h5 {
+    font-size: 16px;
 }
 
 .nav-footer a {
     color: #a7a7a7;
-    text-decoration: none;
     font-size: 12px;
     margin-bottom: 8px;
     margin-right: 12px;
-
+    display: inline-block;
 }
 
 .nav-footer {
     margin-top: auto;
-
 }
 
 .linguagem-button {
@@ -101,19 +102,23 @@ body {
     color: #fff;
     border: 1px solid #fff;
     padding: 8px 12px;
-    margin-top: 16px;
     cursor: pointer;
     border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    font-size: 14px;
+    width: fit-content;
 }
 
+/* ===== MAIN ===== */
 main {
     padding: 24px;
     flex-grow: 1;
     overflow-y: auto;
-
-
+    padding-bottom: 80px;
 }
-
 
 .search-bar {
     display: flex;
@@ -121,7 +126,8 @@ main {
     background-color: #242424;
     padding: 8px 16px;
     border-radius: 20px;
-    width: 300px;
+    max-width: 400px;
+    width: 100%;
 }
 
 .search-bar input {
@@ -131,15 +137,22 @@ main {
     width: 100%;
     margin-left: 10px;
     outline: none;
-}
-.content h2{
-    margin-bottom: 20px;
-    margin-top: 20px;
+    font-size: 14px;
 }
 
-.artist-grid, .albuns-grid {
+.search-bar input::placeholder {
+    color: #a7a7a7;
+}
+
+.content h2 {
+    margin-bottom: 20px;
+    margin-top: 30px;
+    font-size: 24px;
+}
+
+.artist-grid, .albums-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     gap: 24px;
     margin-bottom: 40px;
 }
@@ -153,63 +166,249 @@ main {
     transition: background-color 0.4s;
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
-
 }
 
 .artist-card:hover,
 .albums-card:hover {
     background-color: #282828;
 }
-.artist-card img{
+
+.artist-card img {
     width: 100%;
-    max-height: 70%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 50%;
     margin-bottom: 16px;
 }
-.albums-card img{
+
+.albums-card img {
     width: 100%;
-    max-height: 70%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
     border-radius: 5px;
     margin-bottom: 16px;
-
 }
-.artist-card h3, .albums-card h3{
+
+.artist-card h3, .albums-card h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.artist-card p, .albums-card p {
     font-size: 12px;
-
+    color: #a7a7a7;
 }
-.artist-card p, .albums-card p{
-    font-size: 10px;
-    color: #B7B3B6;
 
-}
-.baner{
+/* ===== BANNER ===== */
+.banner {
     position: fixed;
     bottom: 0;
     right: 0;
     left: 0;
-    padding: 8px 14px;
+    padding: 10px 20px;
     background: linear-gradient(90deg, #AF2896, #509BF5);
     display: flex;
     justify-content: space-between;
     align-items: center;
+    z-index: 100;
 }
-.baner h2{
-    font-size:14px ;
-}
-.baner p{
-    font-size: 14px;
 
+.banner h2 {
+    font-size: 14px;
 }
-.baner a{
+
+.banner p {
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.banner a {
     font-size: 14px;
     color: black;
     background-color: white;
     border-radius: 30px;
-    padding: 8px;
+    padding: 10px 24px;
+    font-weight: 600;
     transition: padding 0.3s;
-    
+    white-space: nowrap;
 }
-.baner a:hover{
-    padding:6px ;
+
+.banner a:hover {
+    padding: 12px 28px;
 }
+
+/* ===== TABLET ===== */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 240px;
+        padding: 20px 16px 60px 16px;
+    }
+
+    .artist-grid, .albums-grid {
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 16px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        padding-bottom: 80px;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 12px 16px;
+        gap: 12px;
+        height: auto;
+        align-items: center;
+        overflow-y: visible;
+    }
+
+    .sidebar .logo {
+        order: 0;
+    }
+
+    .sidebar .nav-biblioteca {
+        order: 1;
+    }
+
+    .sidebar .nav-playlist,
+    .sidebar .nav-podcast,
+    .sidebar .nav-footer,
+    .sidebar .linguagem-button {
+        display: none;
+    }
+
+    .search-bar {
+        max-width: 100%;
+    }
+
+    .content h2 {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+
+    .artist-grid, .albums-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .artist-card, .albums-card {
+        padding: 12px;
+    }
+
+    .artist-card h3, .albums-card h3 {
+        font-size: 12px;
+    }
+
+    .artist-card p, .albums-card p {
+        font-size: 10px;
+    }
+
+    .banner {
+        padding: 8px 16px;
+    }
+
+    .banner h2 {
+        font-size: 12px;
+    }
+
+    .banner p {
+        font-size: 11px;
+    }
+
+    .banner a {
+        font-size: 12px;
+        padding: 8px 16px;
+    }
+}
+
+/* ===== SMALL MOBILE ===== */
+@media (max-width: 480px) {
+    .sidebar {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .logo svg {
+        width: 28px;
+        height: 28px;
+    }
+
+    .nav-biblioteca p {
+        font-size: 16px;
+    }
+
+    .nav-biblioteca svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    main {
+        padding: 16px;
+        padding-bottom: 100px;
+    }
+
+    .artist-grid, .albums-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .artist-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        padding: 10px;
+    }
+
+    .artist-card img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .albums-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        text-align: left;
+        padding: 10px;
+    }
+
+    .albums-card img {
+        width: 60px;
+        height: 60px;
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    .banner {
+        flex-direction: column;
+        gap: 8px;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .content h2 {
+        font-size: 18px;
+        margin-top: 16px;
+        margin-bottom: 16px;
+    }
+}
+
+/* ===== ESCONDER SCROLLBAR VISUAL (MANTER ROLAGEM) ===== */
+* {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+    display: none;
+}
+
