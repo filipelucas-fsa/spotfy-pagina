@@ -18,7 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     const artistGrid = document.querySelector('.artist-grid')
-    const albumsGrid = document.querySelector('.albuns-grid')
+    const albumsGrid = document.querySelector('.albums-grid')
 
     artistsData.forEach(artist => {
         const artistCard = document.createElement('div')
@@ -51,5 +51,4 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 
 })
-
 
